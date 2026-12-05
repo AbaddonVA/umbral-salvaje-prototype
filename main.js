@@ -696,21 +696,7 @@ function renderBattle() {
   renderBattleTeam();
 }
 
-function processBattleResult() {
-  if (currentState.status === "captured") {
-    if (!ownedBeasts.has(currentState.opponent.id)) {
-      ownedBeasts.set(currentState.opponent.id, createOwnedBeast(currentState.opponent));
-    }
-    currentState.message = `¡${currentState.opponent.name} se une a tu colección!|Abre Equipo para cambiar una de tus bestias por la nueva captura.`;
-    updateTeamBuilder();
-    updateChronicleScreen();
-    return;
-  }
-  if (currentState.status !== "won") return;
-
-  const isFirstTrainerVictory = currentBattleTrainerId && !defeatedTrainers.has(currentBattleTrainerId);
-  if (currentBattleTrainerId) defeatedTrainers.add(currentBattleTrainerId);
-  const xpReward = currentBattleTrainerId ? 15 : 10;
+function awardTeamExperience(xpReward) {
   const previousLevels = new Map(playerTeam.map((creature) => [creature.id, creature.level]));
   const updatedById = new Map();
   playerTeam = playerTeam.map((creature) => {
@@ -732,6 +718,27 @@ function processBattleResult() {
     currentState.playerHp = currentState.teamHp[currentState.activeIndex];
   }
   const levelUps = playerTeam.filter((creature) => creature.level > previousLevels.get(creature.id));
+  return levelUps;
+}
+
+function processBattleResult() {
+  if (currentState.status === "captured") {
+    if (!ownedBeasts.has(currentState.opponent.id)) {
+      ownedBeasts.set(currentState.opponent.id, createOwnedBeast(currentState.opponent));
+    }
+    const levelUps = awardTeamExperience(10);
+    const levelText = levelUps.length ? ` ${levelUps.map((creature) => `${creature.name} alcanza el nivel ${creature.level}`).join(". ")}.` : "";
+    currentState.message = `¡${currentState.opponent.name} se une a tu colección!|Tu equipo gana 10 EXP. Abre Equipo para cambiar una de tus bestias por la nueva captura.${levelText}`;
+    updateTeamBuilder();
+    updateChronicleScreen();
+    return;
+  }
+  if (currentState.status !== "won") return;
+
+  const isFirstTrainerVictory = currentBattleTrainerId && !defeatedTrainers.has(currentBattleTrainerId);
+  if (currentBattleTrainerId) defeatedTrainers.add(currentBattleTrainerId);
+  const xpReward = currentBattleTrainerId ? 15 : 10;
+  const levelUps = awardTeamExperience(xpReward);
   const levelText = levelUps.length ? ` ${levelUps.map((creature) => `${creature.name} alcanza el nivel ${creature.level}`).join(". ")}.` : "";
   const trainerText = isFirstTrainerVictory ? " El duelo queda registrado en la crónica." : "";
   currentState.message = `¡Victoria!|Tu equipo gana ${xpReward} EXP.${trainerText}${levelText}`;
