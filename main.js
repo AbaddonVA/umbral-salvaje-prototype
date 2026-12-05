@@ -750,6 +750,17 @@ function takeBattleAction(action) {
   currentState = playTurn(currentState, action);
   if (currentState.status === "captured" || currentState.status === "won") processBattleResult();
   renderBattle();
+  if (currentState.status !== "playing") returnToWorld(currentState.message);
+}
+
+function returnToWorld(resultMessage = "") {
+  battleScreen.hidden = true;
+  worldScreen.hidden = false;
+  window.scrollTo(0, 0);
+  worldMap.focus();
+  updateProximity();
+  if (resultMessage) worldMessage.textContent = resultMessage.replace("|", " ");
+  startWorldLoop();
 }
 
 function renderBattleTeam() {
@@ -1134,11 +1145,7 @@ bestiaryFilters.addEventListener("click", (event) => {
 });
 
 document.querySelector("#return-world").addEventListener("click", () => {
-  battleScreen.hidden = true;
-  worldScreen.hidden = false;
-  worldMap.focus();
-  updateProximity();
-  startWorldLoop();
+  returnToWorld();
 });
 
 attackButton.addEventListener("click", () => {
