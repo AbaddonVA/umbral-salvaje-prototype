@@ -8,7 +8,7 @@ El bestiario contiene 200 criaturas originales, veinte de cada elemento. Los due
 
 ## Probar en línea
 
-Cuando termine la publicación automática, el prototipo estará disponible en [umbral-salvaje-prototype](https://abaddonva.github.io/umbral-salvaje-prototype/). Comparte ese enlace con tu amigo para que lo pruebe desde su navegador.
+Prueba el prototipo en línea en [Umbral Salvaje](https://abaddonva.github.io/umbral-salvaje-prototype/). Comparte ese enlace para que otras personas lo jueguen desde su navegador.
 
 ## Ejecutar
 
