@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111927">
+    <meta name="description" content="Un prototipo original de combate por turnos entre criaturas.">
+    <title>Umbral Salvaje — Duelo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="Umbral Salvaje, inicio">
+          <span class="wordmark-mark" aria-hidden="true">U</span>
+          <span>UMBRAL <span class="wordmark-light">SALVAJE</span></span>
+        </a>
+        <span class="chapter-label"><span class="status-dot"></span> VILLA FAROL <span class="chapter-divider">/</span> PLAZA CENTRAL</span>
+      </header>
+
+      <section class="selection-screen" id="selection-screen" aria-labelledby="selection-title">
+        <div class="selection-heading">
+          <p class="eyebrow">EL COMIENZO DE TU AVENTURA</p>
+          <h1 id="selection-title">¿Quién será tu protagonista?</h1>
+          <p>Escoge a tu protagonista y escribe el nombre con el que le llamarán en la ciudad.</p>
+        </div>
+        <div class="hero-name-field">
+          <label for="hero-name">Nombre de tu personaje</label>
+          <input id="hero-name" name="hero-name" type="text" minlength="2" maxlength="18" placeholder="Escribe un nombre" autocomplete="off" required>
+        </div>
+        <div class="selection-grid">
+          <button class="selection-card ember-choice" type="button" data-select-character="nico">
+            <span class="selection-card-top"><span>01</span><span>CHICO · 15 AÑOS</span></span>
+            <span class="selection-portrait" id="nico-portrait" aria-hidden="true">
+              <svg viewBox="0 0 80 112">
+                <ellipse cx="41" cy="106" rx="22" ry="5" fill="#334955" opacity=".18"/>
+                <path d="m31 77-3 19 8 9 5-3-3-17m12-8 7 19-5 10 5 3 10-10-7-25" fill="#273c58" stroke="#1b344c" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m28 96 10 3 3 6-14 1-3-3Zm27 0 8-2 8 7-2 4-15-2Z" fill="#f3f5e8" stroke="#314b59" stroke-width="2"/>
+                <path d="M29 44c-3-5-8-7-10-12l7 1c-3-8 2-17 8-22 8-6 21-4 27 3 5 7 5 17 1 24l-7 12Z" fill="#503b32" stroke="#302e35" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M31 49c2-9 1-18 2-23 5 4 11 4 18 2l8 8-4 18-21 1Z" fill="#f4bd91" stroke="#755040" stroke-width="2"/>
+                <path d="M31 38c6 4 15 4 25 0l6 10-5 28-28 1-7-29Z" fill="#16afd0" stroke="#174c67" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m25 51-9 21 5 5 12-17m26-10 9 20-5 5-12-15" fill="#f4bd91" stroke="#174c67" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m29 76 29-1 5 13-16 5-7-5-8 5-12-6Z" fill="#f27843" stroke="#9e4f3d" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m36 51 9 5 9-6M42 61v9" fill="none" stroke="#f8e98e" stroke-width="3" stroke-linecap="round"/>
+                <path d="M34 42h5m8 0h5" stroke="#443b3c" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="selection-details">
+              <span class="type-chip fire-chip">SPRINT</span>
+              <strong>Nico</strong>
+              <span class="selection-kind">Deportista · ropa deportiva</span>
+            </span>
+            <span class="selection-stats"><span>15 AÑOS</span><span>COMPAÑERO <b>Brasal</b></span></span>
+            <span class="selection-cta">Elegir protagonista <b aria-hidden="true">→</b></span>
+          </button>
+          <button class="selection-card grove-choice" type="button" data-select-character="vera">
+            <span class="selection-card-top"><span>02</span><span>CHICA · 15 AÑOS</span></span>
+            <span class="selection-portrait" id="vera-portrait" aria-hidden="true">
+              <svg viewBox="0 0 80 112">
+                <ellipse cx="41" cy="106" rx="22" ry="5" fill="#334955" opacity=".18"/>
+                <path d="M32 29c4-8 18-9 24 1l2 20-8 8-17-4-7-14Z" fill="#493949" stroke="#302e3a" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m31 77-3 19 8 9 5-3-3-17m12-8 7 19-5 10 5 3 10-10-7-25" fill="#324465" stroke="#243a56" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m28 96 10 3 3 6-14 1-3-3Zm27 0 8-2 8 7-2 4-15-2Z" fill="#f8f2df" stroke="#314b59" stroke-width="2"/>
+                <path d="M32 29c-3-10 3-19 12-22 10-3 20 4 21 14 1 7-2 12-7 15l-3 13-7-3-17-4-7-14Z" fill="#493949" stroke="#302e3a" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M32 38c5 4 15 4 24 0l5 13-4 24-28 1-7-25Z" fill="#ec5683" stroke="#a53161" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m25 50-9 21 5 5 12-17m26-10 9 20-5 5-12-15" fill="#f2bc91" stroke="#a53161" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m29 75 29-1 5 14-16 5-7-5-8 5-12-6Z" fill="#18b6bb" stroke="#167381" stroke-width="3" stroke-linejoin="round"/>
+                <path d="m35 23 22 3 1 6-25-1Z" fill="#ffda59" stroke="#c07e3f" stroke-width="2"/>
+                <path d="m37 51 8 5 9-6M42 61v8" fill="none" stroke="#fff0a3" stroke-width="3" stroke-linecap="round"/>
+                <path d="M36 40h3m8 0h4" stroke="#443b3c" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="selection-details">
+              <span class="type-chip leaf-chip">AGILIDAD</span>
+              <strong>Vera</strong>
+              <span class="selection-kind">Velocista · ropa deportiva</span>
+            </span>
+            <span class="selection-stats"><span>15 AÑOS</span><span>COMPAÑERO <b>Brasal</b></span></span>
+            <span class="selection-cta">Elegir protagonista <b aria-hidden="true">→</b></span>
+          </button>
+        </div>
+        <p class="selection-note">Tu elección define quién lucha a tu lado y quién será el rival.</p>
+      </section>
+
+      <section class="world-screen" id="world-screen" aria-labelledby="world-title" hidden>
+        <div class="world-heading">
+          <div>
+            <p class="eyebrow">VILLA FAROL · CIUDAD ABIERTA</p>
+            <h1 id="world-title">Explora Villa Farol.</h1>
+          </div>
+          <div class="world-actions">
+            <button class="bestiary-open-button" id="open-scenarios" type="button" aria-controls="scenario-screen">
+              <span aria-hidden="true">⌁</span> Rutas silvestres <b>3</b>
+            </button>
+            <button class="bestiary-open-button" id="open-chronicle" type="button" aria-controls="chronicle-screen">
+              <span aria-hidden="true">✧</span> Crónica
+            </button>
+            <button class="bestiary-open-button" id="open-team" type="button" aria-controls="bestiary-screen">
+              <span aria-hidden="true">♟</span> Equipo <b id="team-count">3/3</b>
+            </button>
+            <button class="bestiary-open-button" id="open-bestiary" type="button" aria-controls="bestiary-screen">
+              <span aria-hidden="true">✦</span> Bestias <b id="bestiary-total">200</b>
+            </button>
+            <div class="world-player-card">
+              <span class="world-avatar-icon" id="world-avatar-icon" aria-hidden="true"></span>
+              <span><small>PROTAGONISTA</small><strong id="world-player-name">Aventurero</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="world-map city-map" id="world-map" role="application" aria-label="Villa Farol. Usa W, A, S, D para explorar e interactuar con sus habitantes." tabindex="0">
+          <div class="city-scene" id="city-scene">
+            <svg class="city-roads" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M-40 254H1040" fill="none" stroke="#c6b994" stroke-width="138"/>
+              <path d="M-40 254H1040" fill="none" stroke="#697985" stroke-width="112"/>
+              <path d="M674-40V560" fill="none" stroke="#c6b994" stroke-width="130"/>
+              <path d="M674-40V560" fill="none" stroke="#697985" stroke-width="104"/>
+              <path d="M-40 254H1040M674-40V560" fill="none" stroke="#e7d99e" stroke-width="3" stroke-dasharray="18 18"/>
+            </svg>
+            <div class="city-plaza" aria-hidden="true">
+              <span class="plaza-name">PLAZA DEL RELOJ</span>
+              <span class="city-fountain"><i></i></span>
+              <span class="plaza-bench bench-one"></span><span class="plaza-bench bench-two"></span>
+            </div>
+            <div class="city-house house-one" data-solid aria-hidden="true">
+              <span class="house-roof"></span><span class="house-front"><i></i><i></i><b></b></span><span class="house-sign">CASA</span>
+            </div>
+            <div class="city-house house-two" data-solid aria-hidden="true">
+              <span class="house-roof"></span><span class="house-front"><i></i><i></i><b></b></span><span class="house-sign">HOGAR</span>
+            </div>
+            <div class="city-house house-three" data-solid aria-hidden="true">
+              <span class="house-roof"></span><span class="house-front"><i></i><i></i><b></b></span><span class="house-sign">TIENDA</span>
+            </div>
+            <div class="city-house house-four" data-solid aria-hidden="true">
+              <span class="house-roof"></span><span class="house-front"><i></i><i></i><b></b></span><span class="house-sign">CASA</span>
+            </div>
+            <div class="city-house house-five" data-solid aria-hidden="true">
+              <span class="house-roof"></span><span class="house-front"><i></i><i></i><b></b></span><span class="house-sign">HOGAR</span>
+            </div>
+            <div class="city-tree city-tree-one" data-solid aria-hidden="true"></div>
+            <div class="city-tree city-tree-two" data-solid aria-hidden="true"></div>
+            <div class="city-lamp lamp-one" aria-hidden="true"></div>
+            <div class="city-lamp lamp-two" aria-hidden="true"></div>
+
+            <div class="city-npc npc-nara" data-npc="nara" role="img" aria-label="Nara, vecina">
+              <span class="npc-alert" aria-hidden="true">E</span><span class="world-name-tag">Nara</span>
+              <span class="npc-sprite npc-guide" aria-hidden="true"><i></i><b></b><em></em><small></small></span>
+            </div>
+            <div class="city-npc npc-tavi" data-npc="tavi" role="img" aria-label="Tavi, vecino">
+              <span class="npc-alert" aria-hidden="true">E</span><span class="world-name-tag">Tavi</span>
+              <span class="npc-sprite npc-neighbor" aria-hidden="true"><i></i><b></b><em></em><small></small></span>
+            </div>
+            <div class="city-npc npc-coach" data-npc="coach" role="img" aria-label="Ivo, entrenador">
+              <span class="npc-alert battle-alert" aria-hidden="true">!</span><span class="world-name-tag">Ivo</span>
+              <span class="npc-sprite npc-trainer" aria-hidden="true"><i></i><b></b><em></em><small></small></span>
+            </div>
+          </div>
+          <div class="field-scene" id="field-scene" hidden></div>
+
+          <div class="world-character world-player" id="world-player" role="img" aria-label="Tu personaje">
+            <span class="world-name-tag" id="world-player-tag">Aventurero</span>
+            <span class="world-character-art" id="world-player-art"></span>
+          </div>
+          <div class="world-controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVER</span><i>·</i><kbd>E</kbd><span>HABLAR</span></div>
+        </div>
+        <div class="world-footer">
+          <p id="world-message" aria-live="polite">Pasea por Villa Farol. Acércate a un vecino y pulsa E para hablar.</p>
+          <button class="search-beast-button" id="search-beast" type="button" hidden>Buscar bestia</button>
+          <button class="return-city-button" id="return-to-city" type="button" hidden>← Volver a Villa Farol</button>
+          <button class="challenge-button" id="interact-button" type="button" disabled>Acércate a alguien</button>
+        </div>
+      </section>
+
+      <section class="chronicle-screen" id="chronicle-screen" aria-labelledby="chronicle-title" hidden>
+        <div class="chronicle-heading">
+          <div>
+            <p class="eyebrow">LA HISTORIA DE UMBRAL SALVAJE</p>
+            <h1 id="chronicle-title" tabindex="-1">Las Tres Primeras</h1>
+          </div>
+          <button class="return-world-button" id="close-chronicle" type="button">← Volver al mapa</button>
+        </div>
+        <p class="chronicle-introduction" id="chronicle-introduction"></p>
+        <div class="legend-cards" id="legend-cards"></div>
+        <p class="chronicle-purpose" id="chronicle-purpose"></p>
+        <section class="chronicle-quest" aria-labelledby="chronicle-quest-title">
+          <div>
+            <p class="eyebrow">TU CAMINO</p>
+            <h2 id="chronicle-quest-title">Sigue los rastros antiguos</h2>
+          </div>
+          <div class="chronicle-goals">
+            <p><span>Capturar seis bestias distintas</span><strong id="chronicle-captures">0 / 6</strong></p>
+            <p><span>Vencer a tres entrenadores</span><strong id="chronicle-duels">0 / 3</strong></p>
+            <p><span>Entrenar a tu equipo hasta nivel 5</span><strong id="chronicle-training">0 / 3</strong></p>
+          </div>
+          <p id="chronicle-unlock" aria-live="polite">Los rastros de las leyendas siguen ocultos.</p>
+        </section>
+        <p class="chronicle-guidance" id="chronicle-guidance"></p>
+      </section>
+
+      <section class="scenario-screen" id="scenario-screen" aria-labelledby="scenario-title" hidden>
+        <div class="scenario-heading">
+          <div>
+            <p class="eyebrow">EXPEDICIONES ALREDEDOR DE VILLA FAROL</p>
+            <h1 id="scenario-title">Elige una ruta silvestre.</h1>
+            <p>Explora cada paisaje, encuentra retadores y acepta sus duelos con la tecla E.</p>
+          </div>
+          <button class="return-world-button" id="close-scenarios" type="button">← Volver a la ciudad</button>
+        </div>
+        <div class="scenario-grid">
+          <button class="scenario-card" type="button" data-scenario="pradera-bruma">
+            <span class="scenario-preview bruma-preview"><i></i><b></b><em></em></span>
+            <span class="scenario-copy"><small>VALLE NORTE</small><strong>Pradera de Bruma</strong><span>Césped alto, robles jóvenes y el Espejo de Niebla.</span></span>
+            <span class="scenario-enter">Explorar ruta <b aria-hidden="true">→</b></span>
+          </button>
+          <button class="scenario-card" type="button" data-scenario="laguna-luciernaga">
+            <span class="scenario-preview laguna-preview"><i></i><b></b><em></em></span>
+            <span class="scenario-copy"><small>CUENCA DEL ESTE</small><strong>Laguna Luciérnaga</strong><span>Lagunas brillantes, juncos y puentes entre luciérnagas.</span></span>
+            <span class="scenario-enter">Explorar ruta <b aria-hidden="true">→</b></span>
+          </button>
+          <button class="scenario-card" type="button" data-scenario="sendero-viento">
+            <span class="scenario-preview viento-preview"><i></i><b></b><em></em></span>
+            <span class="scenario-copy"><small>ALTOS DE LA BRISA</small><strong>Sendero del Viento</strong><span>Lomas abiertas, árboles pequeños y el lago de las Cometas.</span></span>
+            <span class="scenario-enter">Explorar ruta <b aria-hidden="true">→</b></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="scenario-entry-screen" id="scenario-entry-screen" aria-labelledby="scenario-entry-title" hidden>
+        <div class="scenario-entry-card">
+          <div class="scenario-entry-art" id="scenario-entry-art" aria-hidden="true"></div>
+          <div class="scenario-entry-copy">
+            <p class="eyebrow" id="scenario-entry-region">EXPEDICIÓN</p>
+            <h1 id="scenario-entry-title" tabindex="-1">Tu próxima ruta.</h1>
+            <p class="scenario-entry-story" id="scenario-entry-story"></p>
+            <div class="scenario-entry-note">
+              <span aria-hidden="true">✦</span>
+              <p id="scenario-entry-hint"></p>
+            </div>
+            <div class="scenario-entry-progress" aria-hidden="true"><span></span></div>
+            <p class="scenario-entry-auto">Entrando en el escenario…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bestiary-screen" id="bestiary-screen" aria-labelledby="bestiary-title" hidden>
+        <div class="bestiary-heading">
+          <div>
+            <p class="eyebrow">GUÍA DE VILLA FAROL</p>
+            <h1 id="bestiary-title">Bestiario de Umbral Salvaje</h1>
+            <p class="bestiary-intro">Descubre 200 bestias originales: veinte criaturas de cada elemento. <strong id="collection-count">3 / 200 capturadas</strong></p>
+          </div>
+          <button class="return-world-button" id="close-bestiary" type="button">← Volver al mapa</button>
+        </div>
+        <section class="team-builder" aria-labelledby="team-builder-title">
+          <div class="team-builder-heading">
+            <div>
+              <h2 id="team-builder-title" tabindex="-1">Tu equipo de aventura</h2>
+              <p id="team-builder-status" aria-live="polite">Elige tres bestias para combatir.</p>
+            </div>
+            <strong id="team-builder-count">3 / 3</strong>
+          </div>
+          <div class="team-slots" id="team-slots" role="group" aria-label="Las tres posiciones del equipo"></div>
+          <div class="owned-legend-choices" id="owned-legend-choices" role="group" aria-label="Añadir leyendas capturadas al equipo" hidden></div>
+        </section>
+        <div class="bestiary-toolbar">
+          <label class="bestiary-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="bestiary-search" type="search" placeholder="Buscar por nombre, elemento o especie" autocomplete="off">
+          </label>
+          <p id="bestiary-result-count" aria-live="polite">200 bestias</p>
+        </div>
+        <div class="bestiary-filters" id="bestiary-filters" role="group" aria-label="Filtrar por elemento">
+          <button class="bestiary-filter is-active" type="button" data-element-filter="all" aria-pressed="true">Todas <b>200</b></button>
+        </div>
+        <div class="bestiary-grid" id="bestiary-grid" role="list" aria-label="Bestias del bestiario"></div>
+        <p class="bestiary-empty" id="bestiary-empty" hidden>No hay bestias que coincidan con esa búsqueda.</p>
+      </section>
+
+      <section class="battle" aria-labelledby="battle-title" hidden>
+        <div class="battle-heading">
+          <div>
+            <p class="eyebrow">UN DUELO AMISTOSO</p>
+            <h1 id="battle-title" tabindex="-1">Un claro, dos destinos.</h1>
+          </div>
+          <div class="round-actions">
+            <button class="return-world-button" id="return-world" type="button">← Explorar</button>
+            <div class="round-badge"><span>RONDA</span><strong id="round-number">01</strong></div>
+          </div>
+        </div>
+
+        <div class="arena">
+          <div class="arena-sky"></div>
+          <div class="sun-halo"></div>
+          <div class="distant-hill hill-back"></div>
+          <div class="distant-hill hill-front"></div>
+          <div class="arena-ground"></div>
+
+          <article class="creature-card player-card" id="player-card" aria-label="Tu protagonista: Brasal, felino de brasa">
+            <div class="creature-info">
+              <span class="side-label"><span class="side-dot player-dot"></span> TU COMPAÑERO</span>
+              <h2 id="player-name">Brasal</h2>
+              <p class="creature-kind"><span id="player-kind">Felino de brasa</span> <span class="type-chip fire-chip" id="player-type">Ascua</span></p>
+              <div class="health-row">
+                <span>VITALIDAD</span><span class="health-numbers"><strong id="player-hp">48</strong><span> / <span id="player-max-hp">48</span></span></span>
+              </div>
+              <div class="health-track" role="progressbar" aria-label="Vitalidad de Brasal" aria-valuemin="0" aria-valuemax="48" aria-valuenow="48" id="player-healthbar"><span></span></div>
+              <div class="stat-row"><span>PODER <b id="player-power">12</b></span><i></i><span>DEFENSA <b id="player-defense">4</b></span></div>
+            </div>
+            <div class="creature-art player-art" aria-hidden="true">
+              <svg viewBox="0 0 220 205" role="img">
+                <ellipse cx="106" cy="181" rx="76" ry="12" fill="#19242a" opacity=".14"/>
+                <path d="M151 135c28 4 40-12 33-31-5-14-17-16-26-8 14-1 19 10 11 17-6 6-16 5-27 0Z" fill="#d56d41" stroke="#573a39" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M64 135c-15 17-14 35 2 38 12 2 18-7 12-15 15 7 28 8 45 4l23-28-19-28-51 8Z" fill="#e8904e" stroke="#573a39" stroke-width="5" stroke-linejoin="round"/>
+                <path d="m66 54 4-33 30 24M128 47l24-26 5 41" fill="#e8904e" stroke="#573a39" stroke-width="6" stroke-linejoin="round"/>
+                <path d="m77 45 12 8-14 3M139 46l12-10-1 18" fill="#fbcb7c"/>
+                <path d="M72 66c4-26 31-37 58-26 20 8 28 30 20 52-6 17-25 31-47 30-28-1-45-27-31-56Z" fill="#f2a456" stroke="#573a39" stroke-width="6"/>
+                <path d="M76 84c7-11 20-12 27-4l-3 15c-10 5-20 1-24-11Zm52-4c8-7 20-4 24 6-5 10-15 14-24 8Z" fill="#fff3d4"/>
+                <ellipse cx="93" cy="87" rx="4" ry="6" fill="#29343b"/><ellipse cx="139" cy="87" rx="4" ry="6" fill="#29343b"/>
+                <path d="m112 100 8 5-8 5-7-5Z" fill="#8f483a"/><path d="M112 110c-2 8-9 10-15 7m15-7c3 7 9 8 15 4" fill="none" stroke="#70433e" stroke-width="3" stroke-linecap="round"/>
+                <path d="m84 131 15 4-7 32-19-1Zm49 2 15-7 13 34-19 7Z" fill="#e8904e" stroke="#573a39" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M78 164h18m48 0h19" stroke="#573a39" stroke-width="6" stroke-linecap="round"/>
+                <path d="m57 74 9-5m-6 17 10-3m70-31 6 8" stroke="#c8663f" stroke-width="5" stroke-linecap="round"/>
+                <path d="M105 34c-6-12 4-17 1-25 14 9 12 18 7 25m13 3c-2-9 4-12 3-19 9 8 9 15 5 21" fill="#f6bd55" stroke="#df7440" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="level-tag">Nv. 04</span>
+          </article>
+
+          <div class="versus-mark" aria-hidden="true">VS</div>
+
+          <article class="creature-card opponent-card" id="opponent-card" aria-label="Rival: Musgón, guardián de musgo">
+            <div class="creature-info">
+              <span class="side-label"><span class="side-dot rival-dot"></span> RIVAL</span>
+              <h2 id="opponent-name">Musgón</h2>
+              <p class="creature-kind"><span id="opponent-kind">Guardián de musgo</span> <span class="type-chip leaf-chip" id="opponent-type">Brote</span></p>
+              <div class="health-row">
+                <span>VITALIDAD</span><span class="health-numbers"><strong id="opponent-hp">52</strong><span> / <span id="opponent-max-hp">52</span></span></span>
+              </div>
+              <div class="health-track opponent-health" role="progressbar" aria-label="Vitalidad de Musgón" aria-valuemin="0" aria-valuemax="52" aria-valuenow="52" id="opponent-healthbar"><span></span></div>
+              <div class="stat-row"><span>PODER <b id="opponent-power">10</b></span><i></i><span>DEFENSA <b id="opponent-defense">6</b></span></div>
+            </div>
+            <div class="creature-art opponent-art" aria-hidden="true">
+              <svg viewBox="0 0 220 205" role="img">
+                <ellipse cx="111" cy="181" rx="78" ry="12" fill="#19242a" opacity=".14"/>
+                <path d="M60 143c-19 3-28-9-24-24 4-13 17-18 28-10-12 1-17 8-12 15 5 6 14 5 23 0Z" fill="#648a62" stroke="#354d48" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M57 124c-2-30 21-49 57-47 35 2 55 21 51 51l-9 34c-5 13-27 17-52 17s-47-5-51-18Z" fill="#77966a" stroke="#354d48" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M61 91c-16-10-16-29-3-39 1 16 15 15 21 4 4-10 15-15 26-11 7-17 26-18 34-5 16-6 31 4 30 20 16 11 13 32-2 40-15-8-30-10-52-9-20 0-40 4-54 15Z" fill="#91aa69" stroke="#354d48" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M78 108c6-11 18-14 27-5l-1 17c-9 7-21 4-26-5Zm49-5c8-8 21-4 25 6-4 10-14 15-24 9Z" fill="#f8efd2"/>
+                <ellipse cx="94" cy="111" rx="4" ry="6" fill="#29343b"/><ellipse cx="140" cy="110" rx="4" ry="6" fill="#29343b"/>
+                <path d="m115 121 8 5-8 5-8-5Z" fill="#765748"/><path d="M115 131c-2 7-9 9-15 6m15-6c2 6 8 7 14 4" fill="none" stroke="#43574b" stroke-width="3" stroke-linecap="round"/>
+                <path d="m75 157 19 2-1 21-22-1Zm54 2 19-4 5 23-22 2Z" fill="#77966a" stroke="#354d48" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M69 179h23m56 0h20" stroke="#354d48" stroke-width="6" stroke-linecap="round"/>
+                <path d="M80 82c-1-12 9-21 21-19 8-12 21-12 29-3 14-3 23 7 21 19-22-6-49-5-71 3Z" fill="#b9c77e" stroke="#5d805a" stroke-width="3"/>
+                <circle cx="75" cy="139" r="5" fill="#b7c87f"/><circle cx="152" cy="143" r="5" fill="#b7c87f"/><circle cx="115" cy="155" r="4" fill="#b7c87f"/>
+              </svg>
+            </div>
+            <span class="level-tag">Nv. 04</span>
+          </article>
+
+          <div class="arena-caption"><span class="caption-line"></span><span>EL VIENTO AGUARDA</span><span class="caption-line"></span></div>
+        </div>
+
+        <div class="battle-team" id="battle-team" role="group" aria-label="Tu equipo de combate"></div>
+        <div class="battle-console">
+          <div class="battle-log" aria-live="polite" aria-atomic="true">
+            <span class="log-indicator"></span>
+            <p id="battle-message">¡Brasal y Musgón se encuentran en el claro!<span>Elige tu siguiente movimiento.</span></p>
+          </div>
+          <div class="action-area">
+            <div class="action-prompt"><span class="prompt-key">TU TURNO</span><span>¿Qué hará <span id="turn-creature-name">Brasal</span>?</span></div>
+            <div class="action-buttons">
+              <button class="action-button attack-button" id="attack-button" type="button">
+                <span class="action-icon" aria-hidden="true">✦</span><span class="button-copy"><strong>Arremeter</strong><small>Ataque directo</small></span><span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="action-button defend-button" id="defend-button" type="button">
+                <span class="action-icon shield-icon" aria-hidden="true">⬡</span><span class="button-copy"><strong>Resguardarse</strong><small>Reduce el daño recibido</small></span><span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="reset-button" id="reset-button" type="button" aria-label="Reiniciar combate" title="Reiniciar combate">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 7a6.5 6.5 0 1 0 1 4M16 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <button class="capture-button" id="capture-button" type="button" hidden><span>◎</span> Usar cápsula de vínculo <small>Más probable con poca vitalidad</small></button>
+            <p class="battle-footnote">Cada decisión cuenta. La calma también puede ser una estrategia.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>UN MUNDO POR DESCUBRIR</span><span>PROTOTIPO ORIGINAL <i>·</i> 01</span></footer>
+    </main>
+  </body>
+</html>

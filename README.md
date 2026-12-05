@@ -1,0 +1,25 @@
+# Umbral Salvaje
+
+Prototipo web original de exploración y combate por turnos. Elige a Nico o Vera, dos protagonistas adolescentes con ropa deportiva original, y escribe el nombre para recorrer Villa Farol en 2D. Desde la ciudad puedes explorar tres escenarios silvestres: Pradera de Bruma, Laguna Luciérnaga y Sendero del Viento. Al elegir una ruta, una cinemática breve con relato propio te lleva automáticamente al escenario; luego puedes recorrer sus caminos, césped alto, árboles pequeños, lagos y retar a dos entrenadores. Acércate y pulsa E (o usa el botón de interacción) para combatir.
+
+La **Crónica** narra el origen de las bestias por Ardalia, Vulkán y Náyume, las Tres Primeras. En la hierba alta, **Buscar bestia** inicia encuentros salvajes: debilita a una criatura y usa la cápsula de vínculo para capturarla. Las capturas se añaden a tu colección; desde **Equipo** puedes rotar hasta tres bestias. Las victorias entrenan al equipo con experiencia. Captura seis especies, gana tres desafíos de entrenadores y entrena a los tres integrantes hasta nivel 5 para revelar rastros legendarios en sus regiones.
+
+El bestiario contiene 200 criaturas originales, veinte de cada elemento. Los duelos incluyen arremetida, defensa, cambio de integrante, captura, victoria/derrota y reinicio. Es una página local, sin cuentas, multijugador, dependencias externas de ejecución ni recursos de juego externos.
+
+## Probar en línea
+
+Cuando termine la publicación automática, el prototipo estará disponible en [umbral-salvaje-prototype](https://abaddonva.github.io/umbral-salvaje-prototype/). Comparte ese enlace con tu amigo para que lo pruebe desde su navegador.
+
+## Ejecutar
+
+Requiere Node.js 18 o posterior. En PowerShell, desde la carpeta del proyecto, ejecuta `npm.cmd start` y visita `http://localhost:8000` en un navegador moderno. En otros terminales, usa `npm start`. Selecciona tu personaje y nombre; en Villa Farol, abre **Rutas silvestres** para elegir un escenario y vuelve a la ciudad con el botón de salida. Muévete con W, A, S, D o las flechas; busca bestias en la hierba alta y pulsa E cerca de un retador. Consulta **Crónica** para ver el progreso y las pistas primordiales. El servidor solo entrega los archivos locales del prototipo.
+
+## Probar
+
+En PowerShell, ejecuta las pruebas con:
+
+```sh
+npm.cmd test
+```
+
+En otros terminales, usa `npm test`. Las pruebas del navegador están en `http://localhost:8000/tests/battle-browser.html`. Todo el código, interfaz, personajes, criaturas e ilustraciones son originales.

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Pruebas del combate</title>
+  </head>
+  <body>
+    <h1>Pruebas del combate</h1>
+    <output id="result" aria-live="polite">Ejecutando…</output>
+    <script type="module">
+      import { CREATURES, createInitialState, playTurn } from "../battle.js";
+      import { LEGENDARY_BEASTS, WORLD_LORE } from "../chronicle.js";
+      import { createOwnedBeast, trainBeast, XP_TO_NEXT_LEVEL } from "../progression.js";
+      import { FIELD_SCENARIOS } from "../scenarios.js";
+
+      const results = [];
+      const check = (condition, name) => {
+        if (!condition) throw new Error(name);
+        results.push(`OK: ${name}`);
+      };
+      const steadyRandom = () => 0;
+
+      try {
+        const initial = createInitialState();
+        const attack = playTurn(initial, "attack", steadyRandom);
+        check(attack.playerHp === 40 && attack.opponentHp === 43 && attack.round === 2, "arremeter causa daño y recibe respuesta");
+
+        const defend = playTurn(initial, "defend", steadyRandom);
+        check(defend.playerHp === 42 && defend.opponentHp === 52, "resguardarse reduce el daño recibido");
+
+        const selected = playTurn(createInitialState(CREATURES.musgon, CREATURES.brasal), "attack", steadyRandom);
+        check(selected.playerHp === 43 && selected.opponentHp === 40 && selected.message.includes("Musgón arremete"), "la elección cambia el protagonista y el daño");
+
+        const victory = playTurn({ ...initial, opponentHp: 2 }, "attack", steadyRandom);
+        check(victory.status === "won" && victory.opponentHp === 0 && victory.playerHp === 48, "victoria detiene el contraataque");
+
+        const defeat = playTurn({ ...initial, playerHp: 1 }, "defend", steadyRandom);
+        check(defeat.status === "lost" && defeat.playerHp === 0, "derrota limita la vitalidad a cero");
+
+        const restarted = createInitialState();
+        check(restarted.playerHp === 48 && restarted.opponentHp === 52 && initial.opponentHp === 52, "un combate nuevo comienza con vitalidad completa");
+
+        const wildEncounter = createInitialState(CREATURES.brasal, CREATURES.musgon, { capturable: true });
+        const captured = playTurn({ ...wildEncounter, opponentHp: 10 }, "capture", steadyRandom);
+        check(captured.status === "captured" && captured.opponentHp === 10, "una cápsula vincula una bestia salvaje debilitada");
+        check(playTurn(wildEncounter, "capture", () => 0.99).status === "playing", "una cápsula fallida permite continuar el encuentro");
+        let rejectsTrainerCapture = false;
+        try {
+          playTurn(initial, "capture", steadyRandom);
+        } catch {
+          rejectsTrainerCapture = true;
+        }
+        check(rejectsTrainerCapture, "los desafíos de entrenadores no permiten capturas");
+
+        const owned = createOwnedBeast(CREATURES.brasal);
+        const trained = trainBeast(owned, XP_TO_NEXT_LEVEL);
+        check(owned.xp === 0 && trained.level === CREATURES.brasal.level + 1 && trained.attack === CREATURES.brasal.attack + 1, "la experiencia sube de nivel sin alterar el registro original");
+        check(LEGENDARY_BEASTS.length === 3 && new Set(LEGENDARY_BEASTS.map((legend) => legend.region)).size === 3 && LEGENDARY_BEASTS.every((legend) => FIELD_SCENARIOS.some((scenario) => scenario.id === legend.region && scenario.legendaryId === legend.id)) && WORLD_LORE.introduction.includes("nacieron"), "la crónica vincula cada criatura primordial a una región");
+
+        let rejectsFinished = false;
+        try {
+          playTurn(victory, "attack", steadyRandom);
+        } catch {
+          rejectsFinished = true;
+        }
+        check(rejectsFinished, "un combate terminado rechaza nuevas acciones");
+
+        document.querySelector("#result").textContent = results.join("\n");
+        document.documentElement.dataset.testStatus = "passed";
+      } catch (error) {
+        document.querySelector("#result").textContent = `${results.join("\n")}\nERROR: ${error.message}`;
+        document.documentElement.dataset.testStatus = "failed";
+      }
+    </script>
+  </body>
+</html>
