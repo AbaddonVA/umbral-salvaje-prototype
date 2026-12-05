@@ -107,6 +107,8 @@ const creatureArtCatalog = {
   musgon: opponentArt.querySelector("svg").cloneNode(true),
 };
 const TEAM_SIZE = 3;
+const WILD_ENCOUNTER_CHANCE_PER_SECOND = 0.42;
+const WILD_ENCOUNTER_COOLDOWN_SECONDS = 2.5;
 const ownedBeasts = new Map(STARTER_BEAST_IDS.map((id) => {
   const creature = CREATURES_BY_ID[id];
   if (!creature) throw new Error(`Bestia inicial desconocida: ${id}`);
@@ -128,6 +130,7 @@ let playerX = 0;
 let playerY = 0;
 let lastFrame = 0;
 let animationFrame = 0;
+let wildEncounterCooldown = 0;
 
 function updateHealth(element, bar, hp, maximum) {
   const percentage = (hp / maximum) * 100;
@@ -415,6 +418,23 @@ function updateSearchBeastButton() {
     "aria-label",
     availableLegend ? `Seguir el rastro de ${availableLegend.name}` : "Buscar una bestia salvaje en la hierba alta",
   );
+}
+
+function findAvailableWildBeasts() {
+  if (!activeScenario) return [];
+  return BESTIARY.filter((creature) => (
+    activeScenario.wildElements.includes(creature.element) && !ownedBeasts.has(creature.id)
+  ));
+}
+
+function hasAvailableWildEncounter() {
+  if (!activeScenario) return false;
+  const progress = getChronicleProgress();
+  const legendaryAvailable = progress.revealed
+    && LEGENDARY_BEASTS.some((creature) => (
+      creature.id === activeScenario.legendaryId && !ownedBeasts.has(creature.id)
+    ));
+  return legendaryAvailable || findAvailableWildBeasts().length > 0;
 }
 
 function filterBestiary() {
@@ -813,7 +833,7 @@ function updateProximity() {
     interactButton.textContent = "Acércate a alguien";
     worldMessage.textContent = activeScenario
       ? isPlayerInTallGrass()
-        ? "La hierba se agita: pulsa «Buscar bestia» para encontrar una criatura salvaje."
+        ? "La hierba se agita. Camina por aquí para atraer bestias o pulsa «Buscar bestia» para buscar ahora."
         : `${activeScenario.intro} Acércate a la hierba alta para rastrear bestias.`
       : "Pasea por Villa Farol. Acércate a un vecino y pulsa E para hablar.";
     return;
@@ -854,6 +874,7 @@ function updateWorld(timestamp) {
 
   const delta = lastFrame === 0 ? 0 : Math.min((timestamp - lastFrame) / 1000, 0.05);
   lastFrame = timestamp;
+  wildEncounterCooldown = Math.max(0, wildEncounterCooldown - delta);
 
   let dx = Number(heldKeys.has("d") || heldKeys.has("arrowright")) - Number(heldKeys.has("a") || heldKeys.has("arrowleft"));
   let dy = Number(heldKeys.has("s") || heldKeys.has("arrowdown")) - Number(heldKeys.has("w") || heldKeys.has("arrowup"));
@@ -862,6 +883,8 @@ function updateWorld(timestamp) {
     dx /= length;
     dy /= length;
     const distance = 185 * delta;
+    const previousX = playerX;
+    const previousY = playerY;
     const nextX = Math.max(25, Math.min(worldMap.clientWidth - 25, playerX + dx * distance));
     const nextY = Math.max(33, Math.min(worldMap.clientHeight - 33, playerY + dy * distance));
 
@@ -871,6 +894,23 @@ function updateWorld(timestamp) {
     worldPlayer.classList.toggle("facing-right", dx > 0);
     positionCharacter(worldPlayer, playerX, playerY);
     updateProximity();
+
+    const moved = playerX !== previousX || playerY !== previousY;
+    if (
+      moved
+      && activeScenario
+      && isPlayerInTallGrass()
+      && playerTeam.length === TEAM_SIZE
+      && wildEncounterCooldown === 0
+      && hasAvailableWildEncounter()
+    ) {
+      const encounterChance = 1 - Math.pow(1 - WILD_ENCOUNTER_CHANCE_PER_SECOND, delta);
+      if (Math.random() < encounterChance) {
+        wildEncounterCooldown = WILD_ENCOUNTER_COOLDOWN_SECONDS;
+        searchForBeast();
+        return;
+      }
+    }
   }
 
   animationFrame = window.requestAnimationFrame(updateWorld);
@@ -942,6 +982,7 @@ function startBattle(npc, trainerId) {
 }
 
 function launchBattle(opponent, openingMessage, { capturable = false, trainerId } = {}) {
+  if (capturable) wildEncounterCooldown = WILD_ENCOUNTER_COOLDOWN_SECONDS;
   stopWorldLoop();
   currentBattleTrainerId = trainerId;
   currentState = createInitialState(playerTeam, opponent, { capturable });
@@ -967,9 +1008,7 @@ function searchForBeast() {
     : undefined;
   let opponent = legendary;
   if (!opponent) {
-    const candidates = BESTIARY.filter((creature) => (
-      activeScenario.wildElements.includes(creature.element) && !ownedBeasts.has(creature.id)
-    ));
+    const candidates = findAvailableWildBeasts();
     if (candidates.length === 0) {
       worldMessage.textContent = "Ya has registrado todas las bestias de esta región. Sigue explorando las otras rutas.";
       return;

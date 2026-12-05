@@ -9,6 +9,7 @@
     <output id="result" aria-live="polite">Ejecutando…</output>
     <script type="module">
       import { CREATURES, createInitialState, playTurn } from "../battle.js";
+      import { BESTIARY } from "../bestiary.js";
       import { LEGENDARY_BEASTS, WORLD_LORE } from "../chronicle.js";
       import { createOwnedBeast, trainBeast, XP_TO_NEXT_LEVEL } from "../progression.js";
       import { FIELD_SCENARIOS } from "../scenarios.js";
@@ -56,6 +57,7 @@
         const trained = trainBeast(owned, XP_TO_NEXT_LEVEL);
         check(owned.xp === 0 && trained.level === CREATURES.brasal.level + 1 && trained.attack === CREATURES.brasal.attack + 1, "la experiencia sube de nivel sin alterar el registro original");
         check(LEGENDARY_BEASTS.length === 3 && new Set(LEGENDARY_BEASTS.map((legend) => legend.region)).size === 3 && LEGENDARY_BEASTS.every((legend) => FIELD_SCENARIOS.some((scenario) => scenario.id === legend.region && scenario.legendaryId === legend.id)) && WORLD_LORE.introduction.includes("nacieron"), "la crónica vincula cada criatura primordial a una región");
+        check(FIELD_SCENARIOS.every((scenario) => scenario.grass.length > 0 && scenario.wildElements.length > 0 && scenario.wildElements.every((element) => BESTIARY.some((creature) => creature.element === element))), "cada ruta tiene hierba y afinidades con bestias salvajes disponibles");
 
         let rejectsFinished = false;
         try {

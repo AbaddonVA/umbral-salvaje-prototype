@@ -840,8 +840,8 @@ h1 { color: #fff8df; text-shadow: 0 2px 0 rgb(30 55 73 / 35%); }
   .world-actions { width: 100%; justify-content: space-between; }
   .bestiary-heading { flex-direction: column; gap: 12px; }
   .chronicle-heading { align-items: flex-start; flex-direction: column; }
-  .team-slots { grid-template-columns: 1fr;     .chronicle-goals p { font-size: 9px; }
   .team-slots { grid-template-columns: 1fr; }
+  .chronicle-goals p { font-size: 9px; }
   .team-slot { min-height: 54px; }
   .bestiary-toolbar { align-items: stretch; flex-direction: column; gap: 9px; }
   .bestiary-toolbar > p { text-align: right; }
