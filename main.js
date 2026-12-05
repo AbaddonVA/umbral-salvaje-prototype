@@ -17,6 +17,25 @@ const CHARACTERS = Object.freeze({
   vera: Object.freeze({ id: "vera", name: "Vera", description: "Velocista · ropa deportiva" }),
 });
 
+const CITIES = Object.freeze({
+  villa: Object.freeze({
+    name: "Villa Farol",
+    eyebrow: "VILLA FAROL · CIUDAD ABIERTA",
+    title: "Explora Villa Farol.",
+    mapClass: "city-map",
+    landmark: "PLAZA CENTRAL",
+    start: Object.freeze({ x: 0.49, y: 0.78 }),
+  }),
+  prisma: Object.freeze({
+    name: "Ciudad Prisma",
+    eyebrow: "CIUDAD PRISMA · DISTRITO MODERNO",
+    title: "Descubre Ciudad Prisma.",
+    mapClass: "modern-city-map",
+    landmark: "DISTRITO MODERNO",
+    start: Object.freeze({ x: 0.49, y: 0.84 }),
+  }),
+});
+
 const NPCS = Object.freeze({
   nara: Object.freeze({
     name: "Nara",
@@ -41,6 +60,28 @@ const NPCS = Object.freeze({
     creatureId: "musgon",
     lines: ["Si buscas a las Tres Primeras, demuestra que tu equipo sabe luchar unido. ¡Musgón y yo te retamos!"],
   }),
+  "prisma-luna": Object.freeze({
+    name: "Luna",
+    role: "guía de la estación",
+    lines: ["La línea celeste conecta Ciudad Prisma con los caminos de Villa Farol. ¡No olvides validar tu pase!"],
+  }),
+  "prisma-teo": Object.freeze({
+    name: "Teo",
+    role: "mensajero urbano",
+    lines: ["Llevo noticias por toda la ciudad. Dicen que las bestias eléctricas se sienten atraídas por las luces de las torres."],
+  }),
+  "prisma-yara": Object.freeze({
+    name: "Yara",
+    role: "entrenadora de la ciudad",
+    challenge: true,
+    creatureId: "electrico-02",
+    lines: ["¡El ritmo de Prisma no espera! Muéstrame qué tan rápido puede reaccionar tu equipo."],
+  }),
+  "prisma-ines": Object.freeze({
+    name: "Inés",
+    role: "artista urbana",
+    lines: ["Pinto murales para que la ciudad no olvide a sus bestias. Cada color guarda una historia distinta."],
+  }),
   ...Object.fromEntries(FIELD_SCENARIOS.flatMap((scenario) => scenario.rivals.map((rival) => [
     rival.id,
     Object.freeze({
@@ -60,6 +101,7 @@ const scenarioEntryScreen = document.querySelector("#scenario-entry-screen");
 const bestiaryScreen = document.querySelector("#bestiary-screen");
 const worldMap = document.querySelector("#world-map");
 const cityScene = document.querySelector("#city-scene");
+const modernCityScene = document.querySelector("#modern-city-scene");
 const fieldScene = document.querySelector("#field-scene");
 const worldPlayer = document.querySelector("#world-player");
 const worldPlayerArt = document.querySelector("#world-player-art");
@@ -95,7 +137,10 @@ const legendCards = document.querySelector("#legend-cards");
 const worldTitle = document.querySelector("#world-title");
 const worldEyebrow = document.querySelector(".world-heading .eyebrow");
 const returnToCityButton = document.querySelector("#return-to-city");
+const travelCityButton = document.querySelector("#travel-city");
 const scenarioEntryArt = document.querySelector("#scenario-entry-art");
+const locationName = document.querySelector("#location-name");
+const locationDistrict = document.querySelector("#location-district");
 let pendingScenario;
 let scenarioTransitionTimer = 0;
 const heroArtCatalog = {
@@ -124,6 +169,8 @@ let bestiaryRendered = false;
 let currentState;
 let playerCharacter;
 let activeScenario;
+let activeCity = "villa";
+let scenarioHomeCity = "villa";
 let nearbyNpc;
 let currentBattleTrainerId;
 let playerX = 0;
@@ -131,6 +178,7 @@ let playerY = 0;
 let lastFrame = 0;
 let animationFrame = 0;
 let wildEncounterCooldown = 0;
+const cityPositions = Object.create(null);
 
 function updateHealth(element, bar, hp, maximum) {
   const percentage = (hp / maximum) * 100;
@@ -606,11 +654,14 @@ function enterScenario(scenarioId) {
   const scenario = FIELD_SCENARIOS.find((entry) => entry.id === scenarioId);
   if (!scenario) throw new Error(`Escenario desconocido: ${scenarioId}`);
 
+  storeCityPosition();
+  scenarioHomeCity = activeCity;
   activeScenario = scenario;
   cityScene.hidden = true;
+  modernCityScene.hidden = true;
   buildFieldScene(scenario);
   fieldScene.hidden = false;
-  worldMap.classList.remove("city-map");
+  worldMap.classList.remove("city-map", "modern-city-map");
   worldMap.classList.add("field-map");
   worldMap.dataset.scenario = scenario.id;
   worldMap.setAttribute(
@@ -619,7 +670,11 @@ function enterScenario(scenarioId) {
   );
   worldEyebrow.textContent = `${scenario.region} · ESCENARIO SILVESTRE`;
   worldTitle.textContent = scenario.name;
+  locationName.textContent = scenario.name.toLocaleUpperCase("es");
+  locationDistrict.textContent = scenario.region;
   returnToCityButton.hidden = false;
+  returnToCityButton.textContent = `← Volver a ${CITIES[scenarioHomeCity].name}`;
+  travelCityButton.hidden = true;
   scenarioEntryScreen.hidden = true;
   scenarioScreen.hidden = true;
   worldScreen.hidden = false;
@@ -641,27 +696,50 @@ function beginScenarioExpedition() {
   enterScenario(id);
 }
 
-function returnToCity() {
+function showCity(cityId) {
+  const city = CITIES[cityId];
+  if (!city) throw new Error(`Ciudad desconocida: ${cityId}`);
+
+  activeCity = cityId;
   activeScenario = undefined;
   fieldScene.hidden = true;
-  cityScene.hidden = false;
-  worldMap.classList.remove("field-map");
-  worldMap.classList.add("city-map");
+  cityScene.hidden = cityId !== "villa";
+  modernCityScene.hidden = cityId !== "prisma";
+  worldMap.classList.remove("field-map", "city-map", "modern-city-map");
+  worldMap.classList.add(city.mapClass);
   delete worldMap.dataset.scenario;
   worldMap.setAttribute(
     "aria-label",
-    `Villa Farol. Usa W, A, S, D para mover a ${playerCharacter.name} e interactuar con sus habitantes.`,
+    `${city.name}. Usa W, A, S, D para mover a ${playerCharacter.name} e interactuar con sus habitantes.`,
   );
-  worldEyebrow.textContent = "VILLA FAROL · CIUDAD ABIERTA";
-  worldTitle.textContent = "Explora Villa Farol.";
+  worldEyebrow.textContent = city.eyebrow;
+  worldTitle.textContent = city.title;
+  locationName.textContent = city.name.toLocaleUpperCase("es");
+  locationDistrict.textContent = city.landmark;
+  travelCityButton.hidden = false;
+  travelCityButton.textContent = cityId === "villa"
+    ? "Visitar Ciudad Prisma →"
+    : "← Volver a Villa Farol";
   returnToCityButton.hidden = true;
-  playerX = worldMap.clientWidth * 0.49;
-  playerY = worldMap.clientHeight * 0.78;
+  selectionScreen.hidden = true;
+  worldScreen.hidden = false;
+  const savedPosition = cityPositions[cityId] ?? city.start;
+  playerX = worldMap.clientWidth * savedPosition.x;
+  playerY = worldMap.clientHeight * savedPosition.y;
   positionCharacter(worldPlayer, playerX, playerY);
   updateProximity();
   window.scrollTo(0, 0);
   worldMap.focus();
   startWorldLoop();
+}
+
+function returnToCity() {
+  showCity(scenarioHomeCity);
+}
+
+function travelToOtherCity() {
+  storeCityPosition();
+  showCity(activeCity === "villa" ? "prisma" : "villa");
 }
 
 function renderBattle() {
@@ -806,13 +884,27 @@ function positionCharacter(element, x, y) {
   element.style.top = `${y}px`;
 }
 
+function getActiveScene() {
+  if (activeScenario) return fieldScene;
+  return activeCity === "prisma" ? modernCityScene : cityScene;
+}
+
+function storeCityPosition() {
+  if (!activeScenario && worldMap.clientWidth && worldMap.clientHeight) {
+    cityPositions[activeCity] = {
+      x: playerX / worldMap.clientWidth,
+      y: playerY / worldMap.clientHeight,
+    };
+  }
+}
+
 function isBlocked(x, y) {
   const mapBounds = worldMap.getBoundingClientRect();
   const radius = 23;
   const originX = mapBounds.left + worldMap.clientLeft;
   const originY = mapBounds.top + worldMap.clientTop;
 
-  const activeScene = activeScenario ? fieldScene : cityScene;
+  const activeScene = getActiveScene();
   return [...activeScene.querySelectorAll("[data-solid]")].some((obstacle) => {
     const bounds = obstacle.getBoundingClientRect();
     const nearestX = Math.max(bounds.left - originX, Math.min(x, bounds.right - originX));
@@ -826,7 +918,7 @@ function findNearbyNpc() {
   const originX = mapBounds.left + worldMap.clientLeft;
   const originY = mapBounds.top + worldMap.clientTop;
 
-  const activeScene = activeScenario ? fieldScene : cityScene;
+  const activeScene = getActiveScene();
   return [...activeScene.querySelectorAll("[data-npc]")]
     .map((element) => {
       const bounds = element.getBoundingClientRect();
@@ -853,7 +945,7 @@ function updateProximity() {
       ? isPlayerInTallGrass()
         ? "La hierba se agita. Camina por aquí para atraer bestias o pulsa «Buscar bestia» para buscar ahora."
         : `${activeScenario.intro} Acércate a la hierba alta para rastrear bestias.`
-      : "Pasea por Villa Farol. Acércate a un vecino y pulsa E para hablar.";
+      : `Pasea por ${CITIES[activeCity].name}. Acércate a un vecino y pulsa E para hablar.`;
     return;
   }
 
@@ -961,16 +1053,8 @@ function beginAdventure(characterId) {
   document.querySelector("#world-player-name").textContent = playerCharacter.name;
   document.querySelector("#world-player-tag").textContent = playerCharacter.name;
   worldPlayer.setAttribute("aria-label", `Tu personaje: ${playerCharacter.name}`);
-  worldMap.setAttribute("aria-label", `Villa Farol. Usa W, A, S, D para mover a ${playerCharacter.name} e interactuar con sus habitantes.`);
-
   selectionScreen.hidden = true;
-  worldScreen.hidden = false;
-  playerX = worldMap.clientWidth * 0.49;
-  playerY = worldMap.clientHeight * 0.78;
-  positionCharacter(worldPlayer, playerX, playerY);
-  updateProximity();
-  worldMap.focus();
-  startWorldLoop();
+  showCity("villa");
 }
 
 function animateImpact(attacker, target) {
@@ -1081,6 +1165,7 @@ window.addEventListener("resize", () => {
   playerX = Math.min(playerX, worldMap.clientWidth - 25);
   playerY = Math.min(playerY, worldMap.clientHeight - 33);
   positionCharacter(worldPlayer, playerX, playerY);
+  storeCityPosition();
   updateProximity();
 });
 
@@ -1094,6 +1179,7 @@ document.querySelectorAll("[data-scenario]").forEach((button) => {
   button.addEventListener("click", () => showScenarioEntry(button.dataset.scenario));
 });
 returnToCityButton.addEventListener("click", returnToCity);
+travelCityButton.addEventListener("click", travelToOtherCity);
 document.querySelector("#open-team").addEventListener("click", openTeamBuilder);
 document.querySelector("#open-bestiary").addEventListener("click", openBestiary);
 document.querySelector("#close-bestiary").addEventListener("click", closeBestiary);

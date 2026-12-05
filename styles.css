@@ -736,6 +736,100 @@ h1 { color: #fff8df; text-shadow: 0 2px 0 rgb(30 55 73 / 35%); }
   .npc-coach { top: 41%; left: 83%; }
 }
 
+.modern-city-scene { position: absolute; inset: 0; }
+.modern-city-map {
+  background-color: #9ebdc8;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgb(255 255 255 / 54%) 0 2px, transparent 3px),
+    linear-gradient(135deg, #d6e5dc, #b6d0d2 48%, #9cb9ca);
+  background-size: 49px 43px, auto;
+}
+.prisma-roads { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; }
+.prisma-building {
+  position: absolute;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
+  transform: translate(-50%, -50%);
+  border: 3px solid #536a7b;
+  border-radius: 8px 8px 3px 3px;
+  background-color: #678ba0;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 15px, rgb(197 231 235 / 84%) 16px 21px, transparent 22px 31px),
+    repeating-linear-gradient(0deg, transparent 0 16px, rgb(36 62 81 / 54%) 17px 21px, transparent 22px 29px);
+  box-shadow: inset 8px 0 rgb(255 255 255 / 12%), inset -8px 0 rgb(29 56 77 / 20%), 0 8px 0 rgb(43 65 78 / 24%);
+}
+.prisma-building::before { position: absolute; top: -10px; right: -5px; left: -5px; height: 9px; border: 2px solid #455b6e; border-radius: 5px 5px 0 0; background: #d3e2e4; content: ""; }
+.prisma-building span { position: absolute; right: 0; bottom: -20px; left: 0; color: #f4fbfb; font-size: 7px; font-weight: 900; line-height: 1.2; text-align: center; text-shadow: 0 1px 3px #344c5b; }
+.prisma-tower-one { top: 16%; left: 13%; height: 128px; background-color: #547a94; }
+.prisma-tower-two { top: 16%; left: 86%; height: 143px; background-color: #8299a8; }
+.prisma-tower-three { top: 83%; left: 13%; height: 106px; background-color: #967f9f; }
+.prisma-tower-four { top: 83%; left: 87%; height: 121px; background-color: #527d89; }
+.prisma-park {
+  position: absolute;
+  z-index: 1;
+  top: 48%;
+  left: 50%;
+  width: 28%;
+  height: 25%;
+  transform: translate(-50%, -50%);
+  border: 5px solid #e1ece0;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #81c89d, #4f9d83);
+  box-shadow: inset 0 0 0 2px rgb(34 103 83 / 24%), 0 5px 0 rgb(53 82 88 / 18%);
+}
+.prisma-park span { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); color: #efffe8; font-size: 6px; font-weight: 900; letter-spacing: 1px; white-space: nowrap; }
+.prisma-park i { position: absolute; top: 35%; left: 50%; width: 48px; height: 28px; transform: translateX(-50%); border: 4px solid #d5f0e2; border-radius: 50%; background: #62c5d0; box-shadow: inset 0 0 0 4px #339cbb; }
+.prisma-park b, .prisma-park em { position: absolute; bottom: 12%; width: 19px; height: 18px; border: 4px solid #548c68; border-radius: 50% 50% 38% 38%; background: #b7d98a; }
+.prisma-park b { left: 17%; }
+.prisma-park em { right: 17%; }
+.prisma-station {
+  position: absolute;
+  z-index: 3;
+  top: 58%;
+  left: 50%;
+  width: 174px;
+  height: 50px;
+  transform: translate(-50%, -50%);
+  border: 3px solid #536c7d;
+  border-radius: 12px 12px 5px 5px;
+  background: linear-gradient(#edf2e8 0 25%, #557f9d 26% 62%, #d7e3dd 63%);
+  box-shadow: 0 5px 0 rgb(40 61 74 / 28%);
+}
+.prisma-station span { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); color: #344f63; font-size: 6px; font-weight: 900; letter-spacing: .8px; white-space: nowrap; }
+.prisma-station i { position: absolute; right: 11px; bottom: 5px; left: 11px; height: 3px; border-radius: 3px; background: #b8e4eb; box-shadow: 0 0 8px #c5f8ff; }
+.prisma-station b { position: absolute; bottom: 0; left: 50%; width: 25px; height: 15px; transform: translateX(-50%); border: 2px solid #586e7d; border-bottom: 0; border-radius: 7px 7px 0 0; background: #9bd2d9; }
+.prisma-planter { position: absolute; z-index: 3; width: 43px; height: 21px; border: 4px solid #8e765d; border-radius: 6px 6px 12px 12px; background: #75b47f; box-shadow: inset 0 5px #b6dc92; }
+.planter-one { top: 58%; left: 29%; }
+.planter-two { top: 58%; right: 28%; }
+.prisma-npc { position: absolute; z-index: 6; width: 58px; height: 78px; transform: translate(-50%, -50%); text-align: center; }
+.prisma-npc .world-name-tag { background: #357d93; }
+.prisma-npc-yara .world-name-tag { background: #a55e55; }
+.prisma-npc-luna { top: 35%; left: 35%; }
+.prisma-npc-teo { top: 78%; left: 58%; }
+.prisma-npc-yara { top: 41%; left: 70%; }
+.prisma-npc-ines { top: 77%; left: 34%; }
+.npc-prisma-artist i { background: #e4a77d; }
+.npc-prisma-artist i::before { background: #603e70; box-shadow: 0 -3px 0 #e7cc69; }
+.npc-prisma-artist em { background: #bd6db4; }
+.modern-city-map .world-controls-hint { background: rgb(39 62 80 / 79%); }
+
+@media (max-width: 760px) {
+  .prisma-building { scale: .8; }
+  .prisma-station { scale: .88; }
+  .prisma-park { width: 31%; }
+}
+
+@media (max-width: 560px) {
+  .prisma-building { scale: .64; }
+  .prisma-station { scale: .74; }
+  .prisma-park { top: 46%; width: 34%; height: 23%; }
+  .prisma-npc-luna { top: 34%; left: 35%; }
+  .prisma-npc-teo { top: 79%; left: 60%; }
+  .prisma-npc-yara { top: 40%; left: 72%; }
+  .prisma-npc-ines { top: 78%; left: 32%; }
+}
+
 .type-chip[data-element] { color: var(--type-color); background: var(--type-accent); }
 .world-actions { display: flex; align-items: center; gap: 12px; }
 .bestiary-open-button { display: inline-flex; align-items: center; gap: 7px; padding: 10px 12px; border: 2px solid #d6ecc0; border-radius: 14px; color: #eff8df; background: #355d58; box-shadow: 0 4px 0 #294a49; font: 800 10px "Segoe UI", Arial, sans-serif; cursor: pointer; }

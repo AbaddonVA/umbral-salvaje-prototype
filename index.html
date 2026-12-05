@@ -16,7 +16,7 @@
           <span class="wordmark-mark" aria-hidden="true">U</span>
           <span>UMBRAL <span class="wordmark-light">SALVAJE</span></span>
         </a>
-        <span class="chapter-label"><span class="status-dot"></span> VILLA FAROL <span class="chapter-divider">/</span> PLAZA CENTRAL</span>
+        <span class="chapter-label"><span class="status-dot"></span> <span id="location-name">VILLA FAROL</span> <span class="chapter-divider">/</span> <span id="location-district">PLAZA CENTRAL</span></span>
       </header>
 
       <section class="selection-screen" id="selection-screen" aria-labelledby="selection-title">
@@ -155,6 +155,37 @@
               <span class="npc-sprite npc-trainer" aria-hidden="true"><i></i><b></b><em></em><small></small></span>
             </div>
           </div>
+          <div class="modern-city-scene" id="modern-city-scene" hidden>
+            <svg class="prisma-roads" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M-40 145H1040M-40 374H1040M265-40V560M735-40V560" fill="none" stroke="#bbcbd2" stroke-width="92"/>
+              <path d="M-40 145H1040M-40 374H1040M265-40V560M735-40V560" fill="none" stroke="#475c70" stroke-width="72"/>
+              <path d="M-40 145H1040M-40 374H1040M265-40V560M735-40V560" fill="none" stroke="#b7c8d1" stroke-width="3" stroke-dasharray="16 14"/>
+            </svg>
+            <div class="prisma-building prisma-tower-one" data-solid aria-hidden="true"><span>PRISMA<br>01</span></div>
+            <div class="prisma-building prisma-tower-two" data-solid aria-hidden="true"><span>HORIZONTE</span></div>
+            <div class="prisma-building prisma-tower-three" data-solid aria-hidden="true"><span>ESTUDIO<br>URBANO</span></div>
+            <div class="prisma-building prisma-tower-four" data-solid aria-hidden="true"><span>TORRE<br>AZUL</span></div>
+            <div class="prisma-station" data-solid aria-hidden="true"><span>METRO · ESTACIÓN PRISMA</span><i></i><b></b></div>
+            <div class="prisma-park" aria-hidden="true"><span>PLAZA DE LA LUZ</span><i></i><b></b><em></em></div>
+            <div class="prisma-planter planter-one" data-solid aria-hidden="true"></div>
+            <div class="prisma-planter planter-two" data-solid aria-hidden="true"></div>
+            <div class="prisma-npc prisma-npc-luna" data-npc="prisma-luna" role="img" aria-label="Luna, guía de la estación">
+              <span class="npc-alert" aria-hidden="true">E</span><span class="world-name-tag">Luna</span>
+              <span class="npc-sprite npc-guide"><i></i><b></b><em></em><small></small></span>
+            </div>
+            <div class="prisma-npc prisma-npc-teo" data-npc="prisma-teo" role="img" aria-label="Teo, mensajero">
+              <span class="npc-alert" aria-hidden="true">E</span><span class="world-name-tag">Teo</span>
+              <span class="npc-sprite npc-neighbor"><i></i><b></b><em></em><small></small></span>
+            </div>
+            <div class="prisma-npc prisma-npc-yara" data-npc="prisma-yara" role="img" aria-label="Yara, entrenadora">
+              <span class="npc-alert battle-alert" aria-hidden="true">!</span><span class="world-name-tag">Yara</span>
+              <span class="npc-sprite npc-trainer"><i></i><b></b><em></em><small></small></span>
+            </div>
+            <div class="prisma-npc prisma-npc-ines" data-npc="prisma-ines" role="img" aria-label="Inés, artista urbana">
+              <span class="npc-alert" aria-hidden="true">E</span><span class="world-name-tag">Inés</span>
+              <span class="npc-sprite npc-prisma-artist"><i></i><b></b><em></em><small></small></span>
+            </div>
+          </div>
           <div class="field-scene" id="field-scene" hidden></div>
 
           <div class="world-character world-player" id="world-player" role="img" aria-label="Tu personaje">
@@ -166,6 +197,7 @@
         <div class="world-footer">
           <p id="world-message" aria-live="polite">Pasea por Villa Farol. Acércate a un vecino y pulsa E para hablar.</p>
           <button class="search-beast-button" id="search-beast" type="button" hidden>Buscar bestia</button>
+          <button class="return-city-button" id="travel-city" type="button" hidden>Visitar Ciudad Prisma →</button>
           <button class="return-city-button" id="return-to-city" type="button" hidden>← Volver a Villa Farol</button>
           <button class="challenge-button" id="interact-button" type="button" disabled>Acércate a alguien</button>
         </div>
